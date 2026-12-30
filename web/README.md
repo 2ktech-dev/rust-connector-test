@@ -10,8 +10,12 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. Build with `npm run build` and preview with `npm run preview`.
+Build with `npm run build` and preview with `npm run preview`.
 
-## CI
+## GitHub Pages
 
-`.github/workflows/react-ci.yml` runs on changes to `web/`, relevant pull requests, and manual dispatch. It installs dependencies and builds the app on Node.js 22. This is a build check, not a deployment workflow.
+Repository Settings > Pages > Build and deployment > Source must be set to **GitHub Actions**.
+
+`.github/workflows/react-ci.yml` builds on `main` pushes affecting `web/` or the workflow, then deploys `web/dist` to GitHub Pages. Pull requests run the build only. Manual runs are available via workflow_dispatch.
+
+The Vite base path is `/rust-connector-test/`. Expected site URL after a successful deployment: https://<scrubbed-url-domain>/rust-connector-test/
